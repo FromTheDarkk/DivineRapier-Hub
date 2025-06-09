@@ -44,37 +44,33 @@
 </head>
 
 <body>
+    <div class="cursor-glow" id="cursor-glow"></div>
     <div id="wrapper">
         <div id="main">
             <div class="inner">
+                <a href="index.html" class="button small-button top-right-button" style="position: absolute; top: 20px; right: 20px;">На главную</a>
                 <h1 class="style1">Регистрация</h1>
                 <p class="style2">Создайте новый аккаунт.</p>
 
                 <form id="registerForm">
                     <input type="text" name="username" placeholder="Имя пользователя" required>
                     <input type="email" name="email" placeholder="Email" required>
-                    <input type="password" name="password" placeholder="Пароль (мин. 8 символов)" required>
-                    <button type="submit">Зарегистрироваться</button>
+                    <input type="password" name="password" placeholder="Пароль" required>
+                    <button type="submit" class="button">Зарегистрироваться</button>
 
+                    <!-- СЮДА ВЫВОДИМ СООБЩЕНИЕ -->
                     <div id="registerMessage" style="margin-top: 10px; text-align: center;"></div>
                 </form>
 
                 <script>
                 document.getElementById('registerForm').addEventListener('submit', async (e) => {
                     e.preventDefault();
+
                     const username = e.target.username.value;
                     const email = e.target.email.value;
                     const password = e.target.password.value;
 
-                    const messageDiv = document.getElementById('registerMessage');
-
-                    if (password.length < 8) {
-                        messageDiv.textContent = "Пароль должен содержать минимум 8 символов.";
-                        messageDiv.style.color = 'red';
-                        return;
-                    }
-
-                    const response = await fetch('http://localhost:3000/register', {
+                    const response = await fetch('/register', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ username, email, password })
@@ -82,6 +78,7 @@
 
                     const result = await response.json();
 
+                    const messageDiv = document.getElementById('registerMessage');
                     messageDiv.textContent = result.message;
 
                     if (response.ok) {

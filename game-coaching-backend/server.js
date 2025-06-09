@@ -7,16 +7,24 @@ const express = require('express');
 const bodyParser = require('body-parser');
 const sqlite3 = require('sqlite3').verbose();
 const bcrypt = require('bcrypt');
+const nodemailer = require('nodemailer');
+const crypto = require('crypto');
+const path = require('path');
 
 const app = express();
-const db = new sqlite3.Database('./users.db');
+
+// ПРАВИЛЬНОЕ ПОДКЛЮЧЕНИЕ К users.db
+const db = new sqlite3.Database(path.join(__dirname, 'users.db'));
 
 db.serialize(() => {
     db.run(`
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             username TEXT UNIQUE NOT NULL,
-            password TEXT NOT NULL
+            email TEXT UNIQUE NOT NULL,
+            password TEXT NOT NULL,
+            confirmed INTEGER DEFAULT 0,
+            confirmation_token TEXT
         )
     `, (err) => {
         if (err) {
@@ -36,6 +44,8 @@ app.use((req, res, next) => {
     next();
 });
 
+app.use(express.static(path.join(__dirname, '..')));
+
 app.post('/register', async (req, res) => {
     const { username, email, password } = req.body;
 
@@ -43,7 +53,6 @@ app.post('/register', async (req, res) => {
         return res.status(400).json({ message: "Пароль должен содержать минимум 8 символов." });
     }
 
-    // Проверяем вручную, есть ли такой email или username
     db.get(`SELECT * FROM users WHERE username = ? OR email = ?`, [username, email], async (err, row) => {
         if (err) {
             console.error(err.message);
@@ -58,45 +67,208 @@ app.post('/register', async (req, res) => {
             }
         }
 
-        // Если всё ок → хэшируем пароль → вставляем нового пользователя
         const hashedPassword = await bcrypt.hash(password, 10);
+        const confirmationToken = crypto.randomBytes(32).toString('hex');
 
         db.run(
-            `INSERT INTO users (username, email, password) VALUES (?, ?, ?)`,
-            [username, email, hashedPassword],
+            `INSERT INTO users (username, email, password, confirmed, confirmation_token) VALUES (?, ?, ?, 0, ?)`,
+            [username, email, hashedPassword, confirmationToken],
             function(err) {
                 if (err) {
                     console.error(err.message);
                     return res.status(400).json({ message: "Ошибка при регистрации." });
                 }
-                res.json({ message: "Регистрация успешна!" });
+
+                // Отправляем email
+                let transporter = nodemailer.createTransport({
+                    service: 'gmail',
+                    auth: {
+                        user: 'divinerapierhub@gmail.com',
+                        pass: 'wfnexugygopvmzkc'
+                    }
+                });
+
+                let mailOptions = {
+                    from: '"Game Coaching" <divinerapierhub@gmail.com>',
+                    to: email,
+                    subject: 'Подтверждение регистрации',
+                    html: `<p>Здравствуйте! Подтвердите регистрацию:</p>
+                           <a href="http://localhost:3000/confirm?token=${confirmationToken}">Подтвердить</a>`
+                };
+
+                transporter.sendMail(mailOptions, (error, info) => {
+                    if (error) {
+                        console.error(error);
+                        return res.status(500).json({ message: 'Ошибка при отправке письма.' });
+                    }
+
+                    // ВОТ ЭТА СТРОКА — главное — ОСТАВЛЯЕШЬ!
+                    res.json({ message: 'Регистрация успешна! Проверьте почту для подтверждения.' });
+                });
             }
         );
     });
 });
 
 app.post('/login', (req, res) => {
-    const { username, password } = req.body;
+    const { login, password } = req.body;
 
-    db.get(`SELECT * FROM users WHERE username = ?`, [username], async (err, row) => {
+    db.get(
+        'SELECT * FROM users WHERE (email = ? OR username = ?) AND confirmed = 1',
+        [login, login],
+        async (err, row) => {
+            if (err) {
+                console.error(err);
+                return res.status(500).json({ message: 'Ошибка сервера' });
+            }
+
+            if (row) {
+                const match = await bcrypt.compare(password, row.password);
+
+                if (match) {
+                    console.log('Успешный вход для пользователя:', row.username);
+
+                    // Вот тут отправляем nickname (username) чтобы клиент мог показывать в профиле
+                    res.json({
+                        message: 'Успешный вход',
+                        nickname: row.username,
+                        description: 'Описание пока пустое', // можно потом брать из БД
+                        links: {
+                            telegram: '',
+                            vk: '',
+                            discord: ''
+                        }
+                    });
+                } else {
+                    console.log('Неверный пароль');
+                    res.status(401).json({ message: 'Неверный пароль' });
+                }
+            } else {
+                console.log('Пользователь не найден или не подтверждён');
+                res.status(401).json({ message: 'Пользователь не найден или не подтверждён' });
+            }
+        }
+    );
+});
+
+
+ 
+
+app.get('/confirm', (req, res) => {
+    const token = req.query.token;
+
+    db.run(`UPDATE users SET confirmed = 1, confirmation_token = NULL WHERE confirmation_token = ?`, [token], function(err) {
+        if (err) {
+            console.error(err.message);
+            return res.status(500).send('Ошибка подтверждения.');
+        }
+
+        if (this.changes === 0) {
+            return res.status(400).send('Неверный или устаревший токен.');
+        }
+
+        db.get(`SELECT username FROM users WHERE confirmed = 1 AND confirmation_token IS NULL ORDER BY id DESC LIMIT 1`, [], (err2, row) => {
+            if (err2 || !row) {
+                console.error(err2);
+                return res.status(500).send('Ошибка при получении имени пользователя.');
+            }
+
+            res.send(`
+                <html>
+                    <body>
+                        <p>Подтверждение прошло успешно! Выполняется вход...</p>
+                        <script>
+                            localStorage.setItem('isLoggedIn', 'true');
+                            localStorage.setItem('nickname', '${row.username}');
+                            window.location.href = '/index.html';
+                        </script>
+                    </body>
+                </html>
+            `);
+        });
+    });
+});
+
+app.post('/request-reset-password', (req, res) => {
+    const { email } = req.body;
+
+    db.get(`SELECT * FROM users WHERE email = ?`, [email], (err, row) => {
         if (err) {
             console.error(err.message);
             return res.status(500).json({ message: "Ошибка сервера" });
         }
+
         if (!row) {
-            return res.status(400).json({ message: "Пользователь не найден" });
+            return res.status(400).json({ message: "Пользователь с такой почтой не найден." });
         }
 
-        const valid = await bcrypt.compare(password, row.password);
+        const resetToken = crypto.randomBytes(32).toString('hex');
 
-        if (valid) {
-            res.json({ message: "Вход выполнен!" });
-        } else {
-            res.status(400).json({ message: "Неверный парол или имя" });
-        }
+        db.run(`UPDATE users SET confirmation_token = ? WHERE email = ?`, [resetToken, email], function(err) {
+            if (err) {
+                console.error(err.message);
+                return res.status(500).json({ message: "Ошибка при генерации токена." });
+            }
+
+            let transporter = nodemailer.createTransport({
+                service: 'gmail',
+                auth: {
+                    user: 'divinerapierhub@gmail.com',
+                    pass: 'wfnexugygopvmzkc'
+                }
+            });
+
+            let mailOptions = {
+                from: '"Game Coaching" <divinerapierhub@gmail.com>',
+                to: email,
+                subject: 'Сброс пароля — Game Coaching',
+                html: `<p>Вы запросили сброс пароля. Нажмите на ссылку ниже:</p>
+                       <a href="http://localhost:3000/reset-password.html?token=${resetToken}">Сбросить пароль</a>`
+            };
+
+            transporter.sendMail(mailOptions, (error, info) => {
+                if (error) {
+                    console.error(error);
+                    return res.status(500).json({ message: 'Ошибка при отправке письма.' });
+                }
+                res.json({ message: 'Письмо для сброса пароля отправлено! Проверьте почту.' });
+            });
+        });
     });
 });
 
-app.listen(3000, () => {
+app.post('/reset-password', async (req, res) => {
+    const { token, newPassword } = req.body;
+
+    if (newPassword.length < 8) {
+        return res.status(400).json({ message: "Пароль должен содержать минимум 8 символов." });
+    }
+
+    db.get(`SELECT * FROM users WHERE confirmation_token = ?`, [token], async (err, row) => {
+        if (err) {
+            console.error(err.message);
+            return res.status(500).json({ message: "Ошибка сервера" });
+        }
+
+        if (!row) {
+            return res.status(400).json({ message: "Недействительный или устаревший токен." });
+        }
+
+        const hashedPassword = await bcrypt.hash(newPassword, 10);
+
+        db.run(`UPDATE users SET password = ?, confirmation_token = NULL WHERE id = ?`, [hashedPassword, row.id], function(err) {
+            if (err) {
+                console.error(err.message);
+                return res.status(500).json({ message: "Ошибка при сбросе пароля." });
+            }
+            res.json({ message: "Пароль успешно сброшен!" });
+        });
+    });
+});
+
+app.listen(3000, async () => {
     console.log('Сервер запущен на http://localhost:3000');
+
+    const open = (await import('open')).default;
+    open('http://localhost:3000/index.html', { app: { name: 'chrome' } });
 });

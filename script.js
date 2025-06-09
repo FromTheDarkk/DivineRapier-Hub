@@ -31,7 +31,7 @@ function createGlowEffect() {
   const wrapper = document.getElementById('wrapper');
   const glow = document.createElement('div');
   glow.classList.add('cursor-glow');
-  glow.style.position = 'absolute';
+  glow.style.position = 'fixed';
   glow.style.width = '150px';
   glow.style.height = '150px';
   glow.style.borderRadius = '50%';
@@ -95,5 +95,47 @@ document.addEventListener('DOMContentLoaded', () => {
   createGlowEffect();
   animateButtons();
   createParallaxEffect();
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+
+    const topButtons = document.querySelector('.top-buttons');
+    topButtons.innerHTML = '';
+
+    if (isLoggedIn === 'true') {
+        // Пользователь вошёл → показываем "Мой кабинет"
+        const profileButton = document.createElement('a');
+        profileButton.href = 'profile.html';
+        profileButton.className = 'button';
+        profileButton.textContent = 'Мой кабинет';
+        topButtons.appendChild(profileButton);
+    } else {
+        // Пользователь не вошёл → показываем "Регистрация / Вход"
+        const registerButton = document.createElement('a');
+        registerButton.href = 'register.html';
+        registerButton.className = 'button';
+        registerButton.textContent = 'Зарегистрироваться';
+        topButtons.appendChild(registerButton);
+
+        const loginButton = document.createElement('a');
+        loginButton.href = 'login.html';
+        loginButton.className = 'button';
+        loginButton.textContent = 'Войти';
+        topButtons.appendChild(loginButton);
+    }
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    const nickname = localStorage.getItem('nickname');
+
+    if (isLoggedIn === 'true') {
+        const menuDiv = document.getElementById('menu');
+        
+        // Убираем старые кнопки, вставляем только "Мой профиль"
+        menuDiv.innerHTML = '<a href="profile.html" class="button">Мой профиль (' + nickname + ')</a>';
+    }
+    // ЕСЛИ НЕ ЗАЛОГИНЕН — НИЧЕГО НЕ ДЕЛАЕМ → ОСТАНУТСЯ твои кнопки "Войти" и "Зарегистрироваться" из HTML!
 });
 

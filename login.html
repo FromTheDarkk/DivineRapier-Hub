@@ -47,27 +47,33 @@
     <div id="wrapper">
         <div id="main">
             <div class="inner">
+                <a href="index.html" class="button small-button top-right-button" style="position: absolute; top: 20px; right: 20px;">На главную</a>
                 <h1 class="style1">Вход</h1>
                 <p class="style2">Введите свои данные для входа.</p>
 
                 <form id="loginForm">
-                    <input type="text" name="username" placeholder="Имя пользователя" required>
+                    <input type="text" name="login" placeholder="Имя пользователя или Email" required>
                     <input type="password" name="password" placeholder="Пароль" required>
-                    <button type="submit">Войти</button>
+                    <button type="submit" class="button">Войти</button>
 
+                    <!-- Сюда выводим сообщение -->
                     <div id="loginMessage" style="margin-top: 10px; text-align: center;"></div>
                 </form>
+                <div style="margin-top: 10px; text-align: center;">
+                    <a href="request-reset-password.html" style="font-size: 14px; color: #B094FF; text-decoration: underline; cursor: pointer;">Забыл пароль?</a>
+                </div>  
 
                 <script>
                 document.getElementById('loginForm').addEventListener('submit', async (e) => {
                     e.preventDefault();
-                    const username = e.target.username.value;
+
+                    const login = e.target.login.value;
                     const password = e.target.password.value;
 
-                    const response = await fetch('http://localhost:3000/login', {
+                    const response = await fetch('/login', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ username, password })
+                        body: JSON.stringify({ login, password })
                     });
 
                     const result = await response.json();
@@ -77,6 +83,13 @@
 
                     if (response.ok) {
                         messageDiv.style.color = 'lightgreen';
+
+                        // Сохраняем nickname в localStorage чтобы профиль потом показывал nickname
+                        localStorage.setItem('isLoggedIn', 'true');
+                        localStorage.setItem('nickname', result.nickname);
+
+                        // Переход на профиль
+                        window.location.href = 'profile.html';
                     } else {
                         messageDiv.style.color = 'red';
                     }

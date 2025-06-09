@@ -1,0 +1,298 @@
+<!-- Профиль - новая версия с кнопками .button -->
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой профиль</title>
+    <link rel="stylesheet" href="styles.css"> <!-- Твои стили -->
+    <style>
+        body {
+            background-color: #0d0d1a;
+            color: #ccc;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .profile-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #b38bff;
+            text-shadow: 0 0 10px #b38bff;
+            margin-bottom: 20px;
+        }
+
+        .profile-card {
+            background: rgba(15, 15, 26, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 50px rgba(176, 148, 255, 0.15);
+            border: 1px solid rgba(176, 148, 255, 0.1);
+            padding: 20px;
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+            max-width: 1200px; /* ВОТ ЧТО НУЖНО */
+            width: 100%; /* ОБЯЗАТЕЛЬНО */
+            margin: 0 auto; /* Центруем */
+        }
+
+        .profile-menu {
+            flex: 0 0 220px;
+            padding: 10px;
+            border-radius: 15px;
+            border: 2px solid #9b59b6;
+            box-shadow: 0 0 10px #9b59b6;
+            background-color: #0d0d1a;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile-menu button {
+            padding: 12px;
+            margin: 5px 0;
+            border: none;
+            background: transparent;
+            color: #ccc;
+            cursor: pointer;
+            border-bottom: 1px solid #9b59b6;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .profile-menu button:last-child {
+            border-bottom: none;
+        }
+
+        .profile-menu button:hover {
+            color: #fff;
+            text-shadow: 0 0 5px #9b59b6;
+        }
+
+        .profile-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            position: relative;
+        }
+
+        .profile-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 3px solid #9b59b6;
+            box-shadow: 0 0 15px #9b59b6;
+            object-fit: cover;
+            background-color: #1a1a2e;
+        }
+
+        .profile-nickname {
+            margin-top: 15px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .profile-section {
+            width: 100%;
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px solid #9b59b6;
+            box-shadow: 0 0 15px #9b59b6;
+            background-color: #0d0d1a;
+            margin-bottom: 20px;
+        }
+
+        .profile-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .profile-actions {
+            margin-top: 20px;
+        }
+
+        .top-right-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor-glow" id="cursor-glow"></div>
+
+    <!-- Заголовок -->
+    <div class="profile-title">Мой кабинет</div>
+
+    <!-- Центральный блок -->
+    <div class="profile-card">
+
+        <!-- Левое меню -->
+        <aside class="profile-menu">
+            <button>Настройка аккаунта</button>
+            <button>Настройка профиля</button>
+            <button>Ссылки на соц.сети</button>
+            <button>Стать тренером</button>
+            <button>Связь с тех поддержкой</button>
+        </aside>
+
+        <!-- Контент профиля -->
+        <main class="profile-content">
+
+            <!-- Кнопка на главную -->
+            <div class="top-right-button">
+                <a href="index.html" class="button">На главную</a>
+            </div>
+
+            <!-- Аватарка и ник -->
+            <div class="profile-header">
+                <img src="https://via.placeholder.com/180/0d0d1a/ffffff?text=" alt=" " class="profile-avatar">
+                <div class="profile-nickname" id="profile-nickname">Никнейм</div>
+            </div>
+
+            <!-- Блок Описание -->
+            <div class="profile-section">
+                <h3>Описание</h3>
+                <p id="profile-description">Здесь пока ничего нет.</p>
+            </div>
+
+            <!-- Блок Ссылки (по умолчанию скрыт если нет ссылок) -->
+            <div class="profile-section" id="profile-links-section" style="display: none;">
+                <h3>Ссылки</h3>
+                <div class="profile-links" id="profile-links">
+                    <!-- Динамически добавляемые ссылки -->
+                </div>
+            </div>
+
+            <!-- Блок Настройка профиля (пока пустой)-->
+            <div class="profile-section" id="account-settings-section" style="display: none;">
+                <h3>Настройка аккаунта</h3>
+                <p>Настройка аккаунта в разработке...</p>
+            </div>
+
+            <!-- Блок Настройка профиля (пока пустой) -->
+            <div class="profile-section" id="profile-settings-section" style="display: none;">
+                <h3>Настройка профиля</h3>
+                <p>Настройка профиля в разработке...</p>
+            </div>
+
+            <!-- Кнопка выйти -->
+            <div class="profile-actions">
+                <a href="#" id="logoutButton" class="button">Выйти с аккаунта</a>
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- JS для динамического отображения -->
+    <script>
+        const cursor = document.getElementById('cursor-glow');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = `${e.clientX}px`;
+            cursor.style.top = `${e.clientY}px`;
+            cursor.style.opacity = 1;
+        });
+
+        document.addEventListener('mouseleave', () => {
+            cursor.style.opacity = 0;
+        });
+        // Сначала пробуем взять nickname из localStorage
+        const nicknameFromStorage = localStorage.getItem('nickname');
+        if (nicknameFromStorage) {
+            document.getElementById('profile-nickname').textContent = nicknameFromStorage;
+        }
+
+        fetch('/api/profile')
+            .then(response => response.json())
+            .then(data => {
+                // Ник — ТОЛЬКО ЕСЛИ в localStorage НЕ было nickname
+                if (!nicknameFromStorage && data.nickname) {
+                    document.getElementById('profile-nickname').textContent = data.nickname;
+                }
+
+                // Описание
+                const descriptionElement = document.getElementById('profile-description');
+                if (data.description && data.description.trim() !== '') {
+                    descriptionElement.textContent = data.description;
+                } else {
+                    descriptionElement.textContent = 'Здесь пока ничего нет.';
+                }
+
+                // Ссылки
+                const linksSection = document.getElementById('profile-links-section');
+                const linksContainer = document.getElementById('profile-links');
+                const links = data.links || {};
+                const linkNames = { telegram: 'Telegram', vk: 'VK', discord: 'Discord' };
+
+                let hasLinks = false;
+
+                Object.keys(linkNames).forEach(key => {
+                    if (links[key] && links[key].trim() !== '') {
+                        hasLinks = true;
+                        const a = document.createElement('a');
+                        a.href = links[key];
+                        a.textContent = linkNames[key];
+                        a.className = 'button';
+                        a.target = '_blank';
+                        linksContainer.appendChild(a);
+                    }
+                });
+
+                if (hasLinks) {
+                    linksSection.style.display = 'block';
+                }
+            })
+            .catch(error => {
+                console.error('Ошибка при загрузке профиля:', error);
+            });
+
+
+        document.getElementById('logoutButton').addEventListener('click', () => {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('nickname');
+            window.location.href = 'index.html';
+        });
+        // Функция для скрытия всех блоков
+        function hideAllSections() {
+            document.getElementById('profile-description').parentElement.style.display = 'none';
+            document.getElementById('profile-links-section').style.display = 'none';
+            document.getElementById('account-settings-section').style.display = 'none';
+            document.getElementById('profile-settings-section').style.display = 'none';
+        }
+
+        // Обработчик для кнопки "Настройка аккаунта"
+        document.querySelector('.profile-menu button:nth-child(1)').addEventListener('click', () => {
+            hideAllSections();
+            document.getElementById('account-settings-section').style.display = 'block';
+        });
+
+        // Обработчик для кнопки "Настройка профиля"
+        document.querySelector('.profile-menu button:nth-child(2)').addEventListener('click', () => {
+            hideAllSections();
+            document.getElementById('profile-settings-section').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
