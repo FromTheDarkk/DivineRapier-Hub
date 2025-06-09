@@ -83,13 +83,13 @@ app.post('/register', async (req, res) => {
                 let transporter = nodemailer.createTransport({
                     service: 'gmail',
                     auth: {
-                        user: 'divinerapierhub@gmail.com',
-                        pass: 'wfnexugygopvmzkc'
+                        user: 'questionsoffers79@gmail.com',
+                        pass: 'lcrrqipvaqjoplkd' 
                     }
                 });
 
                 let mailOptions = {
-                    from: '"Game Coaching" <divinerapierhub@gmail.com>',
+                    from: '"Game Coaching" <questionsoffers79@gmail.com>',
                     to: email,
                     subject: 'Подтверждение регистрации',
                     html: `<p>Здравствуйте! Подтвердите регистрацию:</p>
@@ -213,13 +213,13 @@ app.post('/request-reset-password', (req, res) => {
             let transporter = nodemailer.createTransport({
                 service: 'gmail',
                 auth: {
-                    user: 'divinerapierhub@gmail.com',
-                    pass: 'wfnexugygopvmzkc'
+                    user: 'questionsoffers79@gmail.com',
+                    pass: 'lcrrqipvaqjoplkd'
                 }
             });
 
             let mailOptions = {
-                from: '"Game Coaching" <divinerapierhub@gmail.com>',
+                from: '"Game Coaching" <questionsoffers79@gmail.com>',
                 to: email,
                 subject: 'Сброс пароля — Game Coaching',
                 html: `<p>Вы запросили сброс пароля. Нажмите на ссылку ниже:</p>
