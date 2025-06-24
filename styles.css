@@ -11,21 +11,23 @@ body {
   color: #ffffff;
   background-color: #0f0f1a;
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   background-image: url('data:image/svg+xml;charset=utf8,%3Csvg%20width%3D%22768%22%20height%3D%22432%22%20viewBox%3D%220%200%20768%20432%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cstyle%20type%3D%22text%2Fcss%22%3E%20rect%20%7B%20fill%3A%20rgba(189,199,255,0.031)%3B%20transform%3A%20scale%28101%25%29%3B%20%7D%20%3C%2Fstyle%3E%3C%2Fsvg%3E');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
   overflow-x: hidden;
+  margin: 0;
+  padding: 0;
 }
+
 
 #wrapper {
   width: 100%;
   max-width: 1200px;
+  margin: 80px auto 0; /* центрует по горизонтали + отступ сверху под navbar */
   padding: 20px;
 }
+
 
 #main {
   background-color: rgba(15, 15, 26, 0.8);
@@ -77,6 +79,231 @@ body {
   margin-bottom: 2rem;
   color: rgba(255, 255, 255, 0.8);
 }
+
+
+/* === Левый боковой блок === */
+.sidebar-left {
+  position: fixed;
+  top: 80px; /* ниже navbar */
+  left: 20px;
+  width: 240px;
+  background: rgba(15, 15, 26, 0.85);
+  border: 1px solid rgba(176, 148, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(176, 148, 255, 0.1);
+  padding: 20px;
+  z-index: 998;
+  backdrop-filter: blur(10px);
+}
+
+
+/* === ПРАВЫЙ БОКОВОЙ БЛОК === */
+.sidebar-right {
+  position: fixed;
+  top: 100px;
+  right: 30px;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  z-index: 10;
+}
+
+/* Календарь */
+.calendar-widget,
+.active-coaches {
+  background-color: rgba(30, 30, 50, 0.6);
+  border: 1px solid rgba(176, 148, 255, 0.2);
+  box-shadow: 0 0 15px rgba(176, 148, 255, 0.1);
+  border-radius: 15px;
+  padding: 15px;
+  color: #fff;
+  font-size: 14px;
+  backdrop-filter: blur(6px);
+}
+
+.calendar-widget h3,
+.active-coaches h3 {
+  color: #b094ff;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+
+
+.sidebar-left h3 {
+  color: #b094ff;
+  margin-bottom: 10px;
+}
+
+.feedback {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+  font-size: 0.9em;
+  color: #ccc;
+}
+
+.button-idea {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+
+/* === ХИРО БЛОК === */
+.hero {
+  position: relative;
+  height: 100vh;
+  background-image: url('img/dota_bg.jpg'); /* сюда вставь свой путь */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 1;
+  padding: 60px 20px; 
+  text-align: center;
+  max-height: 650px; 
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6); /* затемнение */
+  backdrop-filter: blur(2px);
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  color: #fff;
+  max-width: 800px;
+  padding: 20px;
+  animation: fadeIn 1s ease-out;
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  color: #B094FF;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 20px rgba(176, 148, 255, 0.4);
+}
+
+.hero-content p {
+  font-size: 2.2rem;
+  opacity: 0.8;
+  color: #ccc;
+}
+
+/* Исчезновение при скролле */
+@media (min-width: 768px) {
+  .hero-content {
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  body.scrolled .hero-content {
+    opacity: 0;
+    transform: translateY(-40px);
+    pointer-events: none;
+  }
+}
+
+
+/* === Активные тренера и турниры === */
+  .sidebar-right {
+    background: rgba(30, 30, 50, 0.6);
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 250px;
+    margin-left: auto;
+    box-shadow: 0 0 20px rgba(176, 148, 255, 0.1);
+    border: 1px solid rgba(176, 148, 255, 0.1);
+  }
+
+  .sidebar-right h3.section-title {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: #B094FF;
+    text-align: center;
+  }
+
+  .card-section {
+    margin-bottom: 20px;
+  }
+
+  .card-section h4 {
+    font-size: 1rem;
+    margin-bottom: 8px;
+    color: #fff;
+  }
+
+  .card-section ul {
+    list-style: none;
+    padding-left: 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+  }
+
+  .card-section ul li {
+    margin-bottom: 6px;
+  }
+
+
+
+/* === ВЕРХНЯЯ НАВИГАЦИОННАЯ ПАНЕЛЬ === */
+.navbar {
+  position: fixed; /* фиксируем сверху */
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: rgba(15, 15, 26, 0.85); /* полупрозрачный фон */
+  backdrop-filter: blur(10px); /* стеклянный эффект */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(176, 148, 255, 0.1);
+}
+
+.navbar-left {
+  font-size: 20px;
+  font-weight: 900;
+  color: #B094FF;
+}
+
+.navbar-center {
+  display: flex;
+  gap: 30px;
+}
+
+.navbar-right {
+  display: flex;
+  gap: 12px;
+}
+
+.nav-link,
+.nav-button {
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  transition: all 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-button:hover {
+  color: #B094FF;
+  border-color: #B094FF;
+}
+
 
 /* Кнопки */
 .buttons {
@@ -269,6 +496,15 @@ body {
   }
 }
 
+/* скрываем боковые блоки на мобилках */
+@media (max-width: 980px) {
+  .sidebar-left,
+  .sidebar-right {
+    display: none;
+  }
+}
+
+
 /* Анимации */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(20px); }
@@ -402,3 +638,19 @@ button.button {
     font-weight: bold;
     transition: all 0.3s ease;
 }
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  color: #B094FF;
+}
+
+.logo-icon {
+  height: 49px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+

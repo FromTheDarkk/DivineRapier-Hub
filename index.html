@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <title>Game Coaching</title>
+  <title>DivineRapier Hub</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="🎮 Обучение от игроков 6–9К MMR Тренеры. Советы. Разборы. Всё по запросу.">
-  <meta property="og:site_name" content="Game Coaching">
-  <meta property="og:title" content="Game Coaching">
+  <meta property="og:site_name" content="DivineRapier Hub">
+  <meta property="og:title" content="DivineRapier Hub">
   <meta property="og:type" content="website">
   <meta property="og:description" content="🎮 Обучение от игроков 6–9К MMR Тренеры. Советы. Разборы. Всё по запросу.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,15 +15,87 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
+
+  <!-- верстка хиро блока-->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Добро пожаловать на DivineRapier Hub</h1>
+      <p>Обучение от игроков 8–12К MMR. Тренеры. Советы. Разборы.</p>
+    </div>
+  </section>
+
+   <!-- НАЧАЛО: Навигационная панель -->
+  <header class="navbar">
+  <div class="navbar-left">
+    <span>DivineRapier Hub</span>
+    <img src="img/coin.png" alt="Logo" class="logo-icon" />
+  </div>
+
+  <nav class="navbar-center">
+    <a href="#" class="nav-link">Колесо фортуны</a>
+    <a href="#" class="nav-link">Найти тренера</a>
+    <a href="#" class="nav-link">Мои тренировки</a>
+  </nav>
+
+  <div class="navbar-right">
+      <a href="login.html" class="nav-button">Войти</a>
+      <a href="register.html" class="nav-button">Зарегистрироваться</a>
+    </div>
+  </header>
+
+
+<!-- БОКОВОЙ ЛЕВЫЙ БЛОК -->
+<div class="sidebar-left">
+  <!-- Кнопка "Предложить идею" -->
+  <button class="button button-idea">Предложить идею</button>
+
+  <!-- Отзывы (временно заглушки) -->
+  <div class="feedback-section">
+    <h3>Отзывы</h3>
+    <div class="feedback">
+      <p><strong>Игрок A:</strong> Отличный тренер, помог апнуть 1к MMR!</p>
+    </div>
+    <div class="feedback">
+      <p><strong>Игрок B:</strong> Быстро разобрали ошибки, рекомендую!</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ПРАВЫЙ БЛОК: Турниры + Активные тренеры в одном виджете -->
+<aside class="sidebar-right">
+  <!-- Заголовок всей секции -->
+  <h3 class="section-title">🔥 Сейчас в хабе</h3>
+
+  <!-- Турниры -->
+  <div class="card-section">
+    <h4>📅 Ближайшие турниры</h4>
+    <ul>
+      <li><strong>25.06</strong> — Dota Arena #7</li>
+      <li><strong>01.07</strong> — Divine League</li>
+      <li><strong>08.07</strong> — Summer Clash</li>
+    </ul>
+  </div>
+
+  <!-- Тренеры -->
+  <div class="card-section">
+    <h4>🏆 Активные тренеры</h4>
+    <ul>
+      <li>Coach Astral</li>
+      <li>InvokerLord</li>
+      <li>PudgeSensei</li>
+    </ul>
+  </div>
+</aside>
+
+
 
   <div id="wrapper">
     <div id="main">
       <div class="inner">
-          <div class="top-buttons">
-            <a href="register.html" class="button">Зарегистрироваться</a>
-            <a href="login.html" class="button">Войти</a>
-          </div>
         <h1 class="style1">Game Coaching</h1>
         <p class="style2">🎮 Обучение от игроков 8–12К MMR<br>Тренеры. Советы. Разборы. Всё по запросу.</p>
         
