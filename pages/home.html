@@ -1,0 +1,110 @@
+<!-- === Hero-блок: затемнённый фон и приветствие === -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Добро пожаловать на DivineRapier Hub</h1>
+    <p>Обучение от игроков 8–12К MMR. Тренеры. Советы. Разборы.</p>
+  </div>
+</section>
+
+<!-- === Левый сайдбар: кнопка идеи + отзывы === -->
+<div class="sidebar-left reveal">
+  <button class="button button-idea">Предложить идею</button>
+
+  <div class="feedback-section">
+    <h3>Отзывы</h3>
+    <div class="feedback">
+      <p><strong>Игрок A:</strong> Отличный тренер, помог апнуть 1к MMR!</p>
+    </div>
+    <div class="feedback">
+      <p><strong>Игрок B:</strong> Быстро разобрали ошибки, рекомендую!</p>
+    </div>
+  </div>
+</div>
+
+<!-- === Правый сайдбар: турниры и активные тренеры === -->
+<aside class="sidebar-right reveal">
+  <h3 class="section-title">🔥 Сейчас в хабе</h3>
+
+  <div class="card-section reveal">
+    <h4>📅 Ближайшие турниры</h4>
+    <ul>
+      <li><strong>25.06</strong> — Dota Arena #7</li>
+      <li><strong>01.07</strong> — Divine League</li>
+      <li><strong>08.07</strong> — Summer Clash</li>
+    </ul>
+  </div>
+
+  <div class="card-section">
+    <h4>🏆 Активные тренеры</h4>
+    <ul>
+      <li>Coach Astral</li>
+      <li>InvokerLord</li>
+      <li>PudgeSensei</li>
+    </ul>
+  </div>
+</aside>
+
+<!-- === Центральный блок с соцсетями и преимуществами === -->
+<div id="wrapper">
+  <div id="main">
+    <div class="inner">
+      <h1 class="style1">Game Coaching</h1>
+      <p class="style2">🎮 Обучение от игроков 8–12К MMR<br>Тренеры. Советы. Разборы. Всё по запросу.</p>
+
+      <!-- Социальные кнопки -->
+      <ul class="buttons style3">
+        <li><a href="https://t.me/+KQMB9aAv3EAwMjUy" class="button" target="_blank">
+          <span class="label">Telegram</span>
+        </a></li>
+        <li><a href="https://vk.com/gamecoatching" class="button" target="_blank">
+          <span class="label">VK</span>
+        </a></li>
+        <li><a href="https://discord.gg/g2WBHKPx2J" class="button" target="_blank">
+          <span class="label">Discord</span>
+        </a></li>
+      </ul>
+
+      <!-- Блок "фичей" -->
+      <div class="features">
+        <div class="feature reveal">
+          <div class="feature-icon"><!-- Иконка 1 --></div>
+          <h3>Индивидуальные тренировки</h3>
+          <p>Персональный подход к каждому игроку с учетом уровня и целей</p>
+        </div>
+
+        <div class="feature reveal">
+          <div class="feature-icon"><!-- Иконка 2 --></div>
+          <h3>Разбор реплеев</h3>
+          <p>Детальный анализ ваших игр с выявлением ошибок и рекомендациями</p>
+        </div>
+
+        <div class="feature reveal">
+          <div class="feature-icon"><!-- Иконка 3 --></div>
+          <h3>Видео-уроки</h3>
+          <p>Обучающие материалы от профессиональных игроков с высоким MMR</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- === Скрипт анимации при прокрутке (только для этой страницы) === -->
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+
+  function checkReveal() {
+    const triggerBottom = window.innerHeight * 0.9;
+    reveals.forEach(el => {
+      const boxTop = el.getBoundingClientRect().top;
+      if (boxTop < triggerBottom) {
+        el.classList.add('active');
+      } else {
+        el.classList.remove('active');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', checkReveal);
+  window.addEventListener('load', checkReveal);
+</script>

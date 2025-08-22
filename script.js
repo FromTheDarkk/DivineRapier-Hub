@@ -1,3 +1,28 @@
+// Проверка статуса входа
+document.addEventListener("DOMContentLoaded", () => {
+  const user = JSON.parse(localStorage.getItem("loggedInUser"));
+  const authButtons = document.getElementById("auth-buttons");
+  const userInfo = document.getElementById("user-info");
+  const userName = document.getElementById("user-name");
+  const logoutButton = document.getElementById("logout-button");
+
+  if (user) {
+    if (authButtons) authButtons.style.display = "none";
+    if (userInfo) userInfo.style.display = "flex";
+    if (userName) userName.textContent = user.nickname || "Пользователь";
+  }
+
+  if (logoutButton) {
+    logoutButton.addEventListener("click", () => {
+      localStorage.removeItem("loggedInUser");
+      location.reload();
+    });
+  }
+});
+
+
+
+
 // Функция для создания частиц фона
 function createParticles() {
   const particlesContainer = document.querySelector('.animated-bg');
@@ -64,15 +89,17 @@ function animateButtons() {
 }
 
 // Функция для создания эффекта параллакса
-function createParallaxEffect() {
-  document.addEventListener('mousemove', (e) => {
-    const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
-    const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+//function createParallaxEffect() {
+  //document.addEventListener('mousemove', (e) => {
+    //const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+    //const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
     
-    const main = document.getElementById('main');
-    main.style.transform = `translate(${moveX}px, ${moveY}px)`;
-  });
-}
+    //const main = document.getElementById('main');
+    //main.style.transform = `translate(${moveX}px, ${moveY}px)`;
+  //});
+//}
+
+
 
 // Инициализация всех эффектов при загрузке страницы
 document.addEventListener('DOMContentLoaded', () => {
@@ -127,17 +154,39 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 window.addEventListener('DOMContentLoaded', () => {
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
-    const nickname = localStorage.getItem('nickname');
+  const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+  const nickname = localStorage.getItem('nickname');
 
-    if (isLoggedIn === 'true') {
-        const menuDiv = document.getElementById('menu');
-        
-        // Убираем старые кнопки, вставляем только "Мой профиль"
-        menuDiv.innerHTML = '<a href="profile.html" class="button">Мой профиль (' + nickname + ')</a>';
-    }
-    // ЕСЛИ НЕ ЗАЛОГИНЕН — НИЧЕГО НЕ ДЕЛАЕМ → ОСТАНУТСЯ твои кнопки "Войти" и "Зарегистрироваться" из HTML!
+  const loginButtons = document.getElementById('menu');
+  const userBlock = document.getElementById('user-info');
+  const userName = document.getElementById('user-name');
+  const logoutBtn = document.getElementById('logout-btn');
+
+  if (isLoggedIn) {
+    // Показываем блок с именем и аватаркой
+    loginButtons.style.display = 'none';
+    userBlock.style.display = 'flex';
+    userName.textContent = nickname || 'Пользователь';
+
+    // Обработка выхода
+    logoutBtn.addEventListener('click', () => {
+      localStorage.removeItem('isLoggedIn');
+      localStorage.removeItem('nickname');
+
+      userBlock.style.display = 'none';
+      loginButtons.style.display = 'flex';
+
+      // Перезагрузка страницы или переход на главную
+      window.location.href = 'index.html';
+    });
+  } else {
+    // Не залогинен — показать кнопки Войти / Зарегистрироваться
+    loginButtons.style.display = 'flex';
+    userBlock.style.display = 'none';
+  }
 });
+
+
 
 window.addEventListener('scroll', () => {
   if (window.scrollY > 100) {
@@ -147,3 +196,58 @@ window.addEventListener('scroll', () => {
   }
 });
 
+// Плавный скролл вверх
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Показ кнопки при скролле
+window.addEventListener('scroll', () => {
+  const button = document.querySelector('.scroll-to-top');
+  if (window.scrollY > 300) {
+    button.classList.add('show');
+  } else {
+    button.classList.remove('show');
+  }
+});
+
+// Анимация появления блоков при скролле
+function revealOnScroll() {
+  const elements = document.querySelectorAll('.reveal');
+  const windowHeight = window.innerHeight;
+  elements.forEach(el => {
+    const elementTop = el.getBoundingClientRect().top;
+    const revealPoint = 150;
+
+    if (elementTop < windowHeight - revealPoint) {
+      el.classList.add('active');
+    }
+  });
+}
+
+window.addEventListener('scroll', revealOnScroll);
+window.addEventListener('load', revealOnScroll);
+
+
+// === Выход из аккаунта ===
+const logoutBtn = document.getElementById('logout-btn');
+
+if (logoutBtn) {
+  logoutBtn.addEventListener('click', () => {
+    // Удаляем данные из localStorage
+    localStorage.removeItem('isLoggedIn');
+    localStorage.removeItem('nickname');
+
+
+    const menuDiv = document.getElementById('menu');
+    menuDiv.innerHTML = `
+    <a href="login.html" class="nav-button">Войти</a>
+    <a href="register.html" class="nav-button">Зарегистрироваться</a>
+    `;
+
+    // Прячем ник и кнопку выхода
+    document.querySelectorAll('.user-info').forEach(el => el.style.display = 'none');
+    // Перенаправляем на главную
+    window.location.href = 'index.html';
+  });
+}
