@@ -16,6 +16,16 @@ const app = express();
 // ПРАВИЛЬНОЕ ПОДКЛЮЧЕНИЕ К users.db
 const db = new sqlite3.Database(path.join(__dirname, 'users.db'));
 
+// === таблица winners (если нет)
+db.run(`
+  CREATE TABLE IF NOT EXISTS winners (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL,
+    prize TEXT NOT NULL,
+    created_at INTEGER NOT NULL
+  )
+`);
+
 db.serialize(() => {
     db.run(`
         CREATE TABLE IF NOT EXISTS users (
@@ -37,6 +47,15 @@ db.serialize(() => {
 
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(bodyParser.json());
+
+// DRH: раздаём статические файлы из корня проекта
+app.use(express.static(path.join(__dirname, '..')));
+
+// DRH: чтобы GET / всегда отдавал index.html из корня
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, '..', 'index.html'));
+});
+
 
 app.use((req, res, next) => {
     res.header("Access-Control-Allow-Origin", "*");
@@ -268,7 +287,11 @@ app.post('/reset-password', async (req, res) => {
 
 app.listen(3000, async () => {
     console.log('Сервер запущен на http://localhost:3000');
+    
 
     const open = (await import('open')).default;
     open('http://localhost:3000/index.html', { app: { name: 'chrome' } });
 });
+
+
+

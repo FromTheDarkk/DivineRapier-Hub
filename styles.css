@@ -256,7 +256,8 @@ body {
 
 /* === ВЕРХНЯЯ НАВИГАЦИОННАЯ ПАНЕЛЬ === */
 .navbar {
-  position: fixed; /* фиксируем сверху */
+  position: static !important;  /* ← это ключ */
+  /*position: fixed; /* фиксируем сверху */
   top: 0;
   left: 0;
   right: 0;
@@ -779,3 +780,136 @@ html {
     gap: 8px;
 }
 
+
+/* ===== DRH: лента победителей ===== */
+.drh-winners {
+  overflow: hidden;
+  white-space: nowrap;
+  background: rgba(10,10,18,.7);
+  border-top: 1px solid rgba(255,255,255,.06);
+  height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.drh-winners__list {
+  display: inline-flex;
+  gap: 28px;
+  padding-left: 100%;
+}
+.drh-winners__list li {
+  list-style: none;
+  color: #dcd6ff;
+  opacity: .92;
+  font-size: 14px;
+}
+
+@keyframes drh-ticker{
+  from{ transform: translateX(0) }
+  to  { transform: translateX(-50%) }
+}
+@media (prefers-reduced-motion: reduce){
+  .drh-winners__list{ animation: none; }
+}
+
+
+
+/* ===== DRH: контейнер и CTA ===== */
+.drh-container{ max-width:1200px; margin:0 auto; padding:0 16px; }
+
+.drh-cta{ margin:24px 0 8px; }
+.drh-cta__grid{
+  display:grid; gap:12px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+@media (max-width:900px){ .drh-cta__grid{ grid-template-columns:1fr; } }
+
+/* ===== DRH: кнопки ===== */
+.drh-btn{
+  display:inline-block;
+  border:1px solid transparent;
+  border-radius:999px;
+  padding:12px 18px;
+  font-weight:700;
+  text-decoration:none;
+  cursor:pointer;
+}
+.drh-btn--outline{
+  border-color:rgba(255,255,255,.16);
+  color:#e9e6ff;
+}
+.drh-btn--outline:hover{ background:rgba(255,255,255,.08); }
+.drh-btn--gradient{
+  color:#0b0c12;
+  background:linear-gradient(90deg,#caa9ff,#8ec5ff);
+  box-shadow:0 0 20px rgba(178,136,255,.25);
+}
+.drh-btn--gradient:hover{ filter:brightness(1.05); }
+.drh-btn--xl{ font-size:18px; padding:14px 22px; }
+
+
+
+.drh-winners{overflow:hidden;white-space:nowrap;background:rgba(10,10,18,.5);
+  border-bottom:1px solid rgba(255,255,255,.06);}
+.drh-winners__list{display:inline-flex;gap:28px;padding:8px 0;}
+.drh-winners__list li{list-style:none;color:#dcd6ff;opacity:.92}
+
+
+.drh-header-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  /* фон/стекло по желанию, можно забрать стили из .navbar */
+  backdrop-filter: saturate(140%) blur(6px);
+  background: rgba(10,10,18,.6);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+/* ===== CTA блок ===== */
+.drh-cta {
+  margin: 40px 0;                /* отступ сверху/снизу */
+  text-align: center;
+}
+
+.drh-cta__grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ===== Кнопки ===== */
+.drh-btn {
+  display: inline-block;
+  padding: 14px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+  text-align: center;
+  border: 2px solid transparent;
+  transition: all 0.25s ease;
+}
+
+.drh-btn--gradient {
+  background: linear-gradient(90deg, #caa9ff, #8ec5ff);
+  color: #0b0c12;
+  box-shadow: 0 0 20px rgba(178,136,255,.25);
+}
+.drh-btn--gradient:hover {
+  filter: brightness(1.05);
+}
+
+.drh-btn--outline {
+  border: 2px solid rgba(255,255,255,.2);
+  color: #e9e6ff;
+}
+.drh-btn--outline:hover {
+  background: rgba(255,255,255,.1);
+}
+
+.drh-btn--xl {
+  font-size: 20px;
+  padding: 16px 28px;
+}

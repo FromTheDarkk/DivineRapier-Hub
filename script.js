@@ -251,3 +251,75 @@ if (logoutBtn) {
     window.location.href = 'index.html';
   });
 }
+
+
+
+
+// ===== DRH: лента победителей (демо-данные) =====
+(function(){
+  const list = document.getElementById('winnersTickerList');
+  if (!list) return;
+
+  const winners = [
+    { n:'ShadowFiend1337', p:'1 час тренировки' },
+    { n:'InvokerLord',     p:'скидка 50% на разбор' },
+    { n:'PudgeSensei',     p:'250 DR-Coins' },
+    { n:'LinaFlame',       p:'видео-курс “MMR 8k”' },
+    { n:'AxeCarry',        p:'персональный план' },
+  ];
+
+  // дублируем для бесшовной прокрутки
+  const items = winners.concat(winners);
+  list.innerHTML = items
+    .map(i => `<li>🔥 <strong>${i.n}</strong> выиграл(а) <em>${i.p}</em></li>`)
+    .join('');
+})();
+
+
+
+// ===== DRH: Лента победителей — JS-маркиза =====
+(function winnersTicker() {
+  const wrap = document.getElementById('winnersTicker');
+  const list = document.getElementById('winnersTickerList');
+  if (!wrap || !list) return;
+
+  const data = [
+    {n:'ShadowFiend1337', p:'1 час тренировки'},
+    {n:'InvokerLord',     p:'скидка 50% на разбор'},
+    {n:'PudgeSensei',     p:'250 DR-Coins'},
+    {n:'LinaFlame',       p:'видео-курс “MMR 8k”'},
+    {n:'AxeCarry',        p:'персональный план'},
+  ];
+
+  function renderItems(arr){ return arr.map(i=>`<li>🔥 <strong>${i.n}</strong> выиграл(а) <em>${i.p}</em></li>`).join(''); }
+
+  // наполняем минимум на 2 ширины контейнера
+  function fillTrack() {
+    list.innerHTML = '';
+    let buf = [...data];
+    list.innerHTML = renderItems(buf);
+    while (list.scrollWidth < wrap.clientWidth * 2) {
+      buf = buf.concat(data);
+      list.innerHTML = renderItems(buf);
+    }
+  }
+
+  let x = 0, speed = 0.6, rafId = null;
+  function tick() {
+    x -= speed;
+    // когда уехали на ширину одного набора — “зацикливаем”
+    if (-x >= list.scrollWidth / 2) x = 0;
+    list.style.transform = `translateX(${x}px)`;
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function start(){ cancelAnimationFrame(rafId); fillTrack(); x = 0; tick(); }
+  start();
+
+  // пауза при скрытии вкладки + адаптация при ресайзе
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelAnimationFrame(rafId); else tick();
+  });
+  let rto;
+  window.addEventListener('resize', () => { clearTimeout(rto); rto = setTimeout(start, 200); });
+})();
