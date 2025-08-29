@@ -285,8 +285,46 @@ app.post('/reset-password', async (req, res) => {
     });
 });
 
+
+app.post('/request-reset', (req, res) => {
+  const { email } = req.body || {};
+  if (!email) {
+    return res.status(400).json({ message: 'Укажите email' });
+  }
+  console.log('ЗАПРОС НА СБРОС:', email);
+  // пока просто имитация успеха
+  res.json({ ok: true, message: 'Если почта существует, ссылка отправлена.' });
+});
+
+
+
+// === DRH: Health-check (проверка, жив ли сервер) ===
+app.get('/api/health', (req, res) => {
+  res.json({ ok: true });
+});
+
+// === DRH: Заглушка для восстановления пароля ===
+app.post('/request-reset', (req, res) => {
+  const { email } = req.body || {};
+  if (!email) {
+    return res.status(400).json({ message: 'Укажите email' });
+  }
+  console.log('Запрос на сброс пароля:', email);
+  // Пока только имитация ответа (отправки письма ещё нет)
+  return res.json({ ok: true, message: 'Если почта существует, ссылка отправлена.' });
+});
+
+// === DRH: Раздача статики из корня ===
+app.use(express.static(path.join(__dirname, '..')));
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, '..', 'index.html'));
+});
+
+
+
 app.listen(3000, async () => {
     console.log('Сервер запущен на http://localhost:3000');
+    app.get('/api/health', (req,res) => res.json({ ok: true }));
     
 
     const open = (await import('open')).default;

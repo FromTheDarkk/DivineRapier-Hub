@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark">
     <link rel="stylesheet" href="styles.css">
+    <script src="/script.js" defer></script>
+
 
     <style>
         form input {
@@ -50,51 +52,17 @@
                 <a href="index.html" class="button small-button top-right-button" style="position: absolute; top: 20px; right: 20px;">На главную</a>
                 <h1 class="style1">Вход</h1>
                 <p class="style2">Введите свои данные для входа.</p>
-
-                <form id="loginForm">
+                
+                <form id="loginForm" novalidate>
                     <input type="text" name="login" placeholder="Имя пользователя или Email" required>
                     <input type="password" name="password" placeholder="Пароль" required>
                     <button type="submit" class="button">Войти</button>
-
-                    <!-- Сюда выводим сообщение -->
-                    <div id="loginMessage" style="margin-top: 10px; text-align: center;"></div>
+                    <p id="loginMsg" class="drh-msg" hidden></p>
                 </form>
+
                 <div style="margin-top: 10px; text-align: center;">
-                    <a href="request-reset-password.html" style="font-size: 14px; color: #B094FF; text-decoration: underline; cursor: pointer;">Забыл пароль?</a>
+                    <a href="/pages/request-reset-password.html" style="font-size: 14px; color: #B094FF; text-decoration: underline; cursor: pointer;">Забыл пароль?</a>
                 </div>  
-
-                <script>
-                document.getElementById('loginForm').addEventListener('submit', async (e) => {
-                    e.preventDefault();
-
-                    const login = e.target.login.value;
-                    const password = e.target.password.value;
-
-                    const response = await fetch('/login', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ login, password })
-                    });
-
-                    const result = await response.json();
-
-                    const messageDiv = document.getElementById('loginMessage');
-                    messageDiv.textContent = result.message;
-
-                    if (response.ok) {
-                        messageDiv.style.color = 'lightgreen';
-
-                        // Сохраняем nickname в localStorage чтобы профиль потом показывал nickname
-                        localStorage.setItem('isLoggedIn', 'true');
-                        localStorage.setItem('nickname', result.nickname);
-
-                        // Переход на профиль
-                        window.location.href = 'profile.html';
-                    } else {
-                        messageDiv.style.color = 'red';
-                    }
-                });
-                </script>
             </div>
         </div>
     </div>

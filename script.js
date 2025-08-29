@@ -22,6 +22,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
+if (typeof window.createParallaxEffect !== 'function') {
+  window.createParallaxEffect = function(){ /* noop: чтобы не падало */ };
+}
+
+/* А вызовы делай безопасно: */
+const hero = document.querySelector('.hero');
+if (hero) createParallaxEffect(hero, 10);
+
 
 // Функция для создания частиц фона
 function createParticles() {
@@ -121,37 +129,37 @@ document.addEventListener('DOMContentLoaded', () => {
   createParticles();
   createGlowEffect();
   animateButtons();
-  createParallaxEffect();
 });
 
 window.addEventListener('DOMContentLoaded', () => {
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
+  const topButtons = document.querySelector('.top-buttons');
+  if (!topButtons) return; // ← нет блока — просто выходим
 
-    const topButtons = document.querySelector('.top-buttons');
-    topButtons.innerHTML = '';
+  const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
 
-    if (isLoggedIn === 'true') {
-        // Пользователь вошёл → показываем "Мой кабинет"
-        const profileButton = document.createElement('a');
-        profileButton.href = 'profile.html';
-        profileButton.className = 'button';
-        profileButton.textContent = 'Мой кабинет';
-        topButtons.appendChild(profileButton);
-    } else {
-        // Пользователь не вошёл → показываем "Регистрация / Вход"
-        const registerButton = document.createElement('a');
-        registerButton.href = 'register.html';
-        registerButton.className = 'button';
-        registerButton.textContent = 'Зарегистрироваться';
-        topButtons.appendChild(registerButton);
+  topButtons.innerHTML = '';
 
-        const loginButton = document.createElement('a');
-        loginButton.href = 'login.html';
-        loginButton.className = 'button';
-        loginButton.textContent = 'Войти';
-        topButtons.appendChild(loginButton);
-    }
+  if (isLoggedIn) {
+    const profileButton = document.createElement('a');
+    profileButton.href = 'profile.html';
+    profileButton.className = 'button';
+    profileButton.textContent = 'Мой кабинет';
+    topButtons.appendChild(profileButton);
+  } else {
+    const registerButton = document.createElement('a');
+    registerButton.href = 'register.html';
+    registerButton.className = 'button';
+    registerButton.textContent = 'Зарегистрироваться';
+    topButtons.appendChild(registerButton);
+
+    const loginButton = document.createElement('a');
+    loginButton.href = 'login.html';
+    loginButton.className = 'button';
+    loginButton.textContent = 'Войти';
+    topButtons.appendChild(loginButton);
+  }
 });
+
 
 window.addEventListener('DOMContentLoaded', () => {
   const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
@@ -323,3 +331,50 @@ if (logoutBtn) {
   let rto;
   window.addEventListener('resize', () => { clearTimeout(rto); rto = setTimeout(start, 200); });
 })();
+
+
+
+// ===== DRH: логин (по name, без id) =====
+(function(){
+  const form = document.getElementById('loginForm');
+  if (!form) return;
+
+  const msg = document.getElementById('loginMsg');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); // без перезагрузки
+
+    const login = form.elements['login']?.value.trim();
+    const password = form.elements['password']?.value.trim();
+    if (!login || !password) {
+      if (msg){ msg.hidden=false; msg.className='drh-msg drh-msg--err'; msg.textContent='Заполни логин и пароль'; }
+      return;
+    }
+
+    try {
+      const res = await fetch('/login', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ username: login, password })
+      });
+      const data = await res.json();
+
+      if (msg) msg.hidden = false;
+
+      if (res.ok) {
+        if (msg){ msg.className='drh-msg drh-msg--ok'; msg.textContent='Успешный вход'; }
+
+        // 🔹 Используем единый формат localStorage
+        localStorage.setItem('isLoggedIn', 'true');
+        localStorage.setItem('nickname', data.username ?? login);
+
+        setTimeout(()=> location.href = '/index.html', 600);
+      } else {
+        if (msg){ msg.className='drh-msg drh-msg--err'; msg.textContent = data?.message || 'Неверные данные'; }
+      }
+    } catch {
+      if (msg){ msg.hidden=false; msg.className='drh-msg drh-msg--err'; msg.textContent='Сеть недоступна'; }
+    }
+  });
+})();
+
